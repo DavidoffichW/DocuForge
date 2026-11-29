@@ -1,14 +1,10 @@
 # DocuForge
 
-> PDFs are messy enough. Edit pages, merge files, and pull tables without
-> touching the originals.
+DocuForge is a local PDF workspace for rearranging pages, merging documents,
+and extracting tables. It preserves imported PDFs and saves edits as new
+versions.
 
-DocuForge handles the PDF chores that usually send you hunting through three
-different apps: rearranging pages, combining files, and getting tables back
-out. It runs on your machine, keeps every imported PDF unchanged, and saves
-your edits as new versions.
-
-## The useful bits
+## Features
 
 - View PDFs with search, text selection, links, zoom, and page thumbnails
 - Reorder, rotate, delete, and extract pages
@@ -97,7 +93,7 @@ bytes, and 5,000 pages by default.
 Normal document uploads are limited to 256 MiB by default. Table extraction is
 text-based; scanned image-only pages need OCR, which DocuForge does not provide.
 
-## PDFs have baggage
+## PDF structure and fidelity
 
 PDFs contain more than pages and text. Links, bookmarks, forms, annotations,
 named destinations, and document-level references all have to survive a page
@@ -115,7 +111,7 @@ supported structure, it rejects the operation instead of guessing. Table
 extraction follows the same rule—it uses text and geometry, not OCR or an
 invented reconstruction of unreadable content.
 
-## Stays on your machine
+## Local operation
 
 DocuForge is a single-user desktop-style app served from a local FastAPI
 process. It only binds to loopback addresses and rejects non-local hosts and
@@ -124,7 +120,7 @@ cross-origin browser mutations.
 It has no accounts or remote-access security model. Do not expose it to a
 network or run it as a shared server.
 
-## What it doesn't pretend to do
+## Unsupported features
 
 - Creating highlights, comments, drawings, or other annotations
 - OCR for scanned documents
