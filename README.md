@@ -62,8 +62,8 @@ You can also set the `DOCUFORGE_WORKSPACE` environment variable.
 ## A quick tour
 
 Open a PDF, then use the page rail to select and arrange pages. Changes appear
-in the main viewer immediately, but the imported file stays untouched until
-you choose **Save**.
+in the main viewer immediately. Choose **Save** to keep your edits as a new
+version. The imported file stays unchanged.
 
 Open the document library to merge PDFs. You can import several local files or
 add existing managed versions, arrange the source order, and create a new
