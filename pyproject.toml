@@ -14,7 +14,7 @@ dependencies = [
   "fastapi",
   "openpyxl",
   "pdfplumber",
-  "pikepdf",
+  "pikepdf>=10.18.0",
   "pydantic",
   "pypdf",
   "python-multipart",

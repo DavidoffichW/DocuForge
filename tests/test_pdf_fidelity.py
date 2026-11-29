@@ -42,6 +42,20 @@ def test_reorder_and_rotation_preserve_interactive_structure(
     assert result.byte_reproducible is True
 
 
+def test_reordered_subset_reconstructs_bookmarks_once(
+    tmp_path: Path,
+    pdf_bytes: bytes,
+) -> None:
+    source = write_pdf(tmp_path / "bookmarks.pdf", pdf_bytes)
+    pages = initial_page_state("version", 3)
+    result = PdfEngine().materialize(source, [pages[2], pages[0]])
+    assert inspect_semantics(result.pdf_bytes)["outlines"] == [
+        {"title": "Section 1", "target": 1, "level": 0},
+        {"title": "Section 3", "target": 0, "level": 0},
+    ]
+    assert result.byte_reproducible is True
+
+
 def test_removing_internal_link_target_is_blocked(
     tmp_path: Path,
     interactive_pdf_bytes: bytes,
@@ -65,7 +79,11 @@ def test_merge_preserves_each_source_structure(
     assert merged["pages"][0]["external_links"] == ["https://example.invalid/docuforge"]
     assert merged["pages"][0]["internal_links"][0]["target"] == 1
     assert merged["fields"] == ["reviewer"]
-    assert len(merged["outlines"]) == 6
+    assert merged["outlines"] == [
+        {"title": f"Section {index + 1}", "target": offset + index, "level": 0}
+        for offset in (0, 3)
+        for index in range(3)
+    ]
     assert result.byte_reproducible is True
 
 

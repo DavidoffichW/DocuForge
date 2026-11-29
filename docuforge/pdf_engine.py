@@ -891,6 +891,7 @@ class PdfEngine:
                     source,
                     pages=[page["source_index"] for page in page_states],
                     forms="preserve",
+                    outlines="ignore",  # Reconstructed by _restore_navigation.
                 )
                 if getattr(copy_result, "partial_fields", None):
                     raise FidelityError("page selection would create a partial form field")
@@ -943,6 +944,7 @@ class PdfEngine:
                     source,
                     pages=[page["source_index"] for page in page_states],
                     forms="preserve",
+                    outlines="ignore",  # Reconstructed by _restore_navigation.
                 )
                 page_map = {
                     int(page["source_index"]): output_index
@@ -995,7 +997,9 @@ class PdfEngine:
                 offset = 0
                 for source_path, snapshot in zip(sources, source_snapshots, strict=True):
                     with pikepdf.Pdf.open(source_path) as source:
-                        result = destination.add_pages_from(source, forms="preserve")
+                        result = destination.add_pages_from(
+                            source, forms="preserve", outlines="ignore"
+                        )
                         if getattr(result, "partial_fields", None):
                             raise FidelityError("merge would create a partial form field")
                     page_map = {
@@ -1125,7 +1129,9 @@ class PdfEngine:
                 offset = 0
                 for path, snapshot in zip(sources, snapshots, strict=True):
                     with pikepdf.Pdf.open(path) as source:
-                        destination.add_pages_from(source, forms="preserve")
+                        destination.add_pages_from(
+                            source, forms="preserve", outlines="ignore"
+                        )
                     page_map = {
                         source_index: offset + source_index
                         for source_index in range(snapshot["page_count"])
